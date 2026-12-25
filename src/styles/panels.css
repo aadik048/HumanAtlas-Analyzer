@@ -1,0 +1,511 @@
+/* ==========================================================================
+   ATLAS — organ information and biological simulation panels
+   ========================================================================== */
+
+.organ-info {
+  --accent: #8fb5ff;
+  padding: 21px 21px 17px;
+  border-radius: 20px;
+}
+
+.organ-info--embedded {
+  padding: 14px 18px 22px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.organ-info__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.system-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 13%, rgba(255, 255, 255, 0.03));
+  color: color-mix(in srgb, var(--accent) 58%, #ffffff);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.system-chip__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.organ-info__index {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: #62738d;
+  white-space: nowrap;
+}
+
+.organ-info__name {
+  margin: 0;
+  font-size: 33px;
+  font-weight: 560;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #f4f7fc;
+}
+
+.organ-info__tagline {
+  margin-top: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: color-mix(in srgb, var(--accent) 62%, #dce6f5);
+}
+
+.organ-info__desc {
+  margin-top: 11px;
+  font-size: 12.5px;
+  line-height: 1.66;
+  color: #9faec4;
+}
+
+.organ-info .panel-divider {
+  margin: 16px 0 14px;
+}
+
+.fact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact-item {
+  position: relative;
+  padding-left: 12px;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 38%, rgba(255, 255, 255, 0.05));
+}
+
+.fact-item__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.fact-item__num {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--accent) 62%, #9baac2);
+}
+
+.fact-item__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+}
+
+.fact-item__text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #c3cfdf;
+}
+
+.fact-item__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  border-bottom: 1px solid transparent;
+  color: #7c90ad;
+  font-size: 10px;
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.fact-item__source:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #d5e2f4;
+}
+
+.organ-info__asset {
+  margin-top: 14px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #647590;
+}
+
+.text-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #9fb0c8;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.text-back:hover {
+  color: #ffffff;
+}
+
+/* ---- Parameter panel ---- */
+
+.param-panel {
+  --accent: #8fb5ff;
+  padding: 19px 21px 17px;
+  border-radius: 20px;
+}
+
+.sheet-pane .param-panel {
+  padding: 14px 18px 24px;
+}
+
+.param-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: live-pulse 2.2s ease-in-out infinite;
+}
+
+.param-panel__title {
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  color: #f0f5fc;
+}
+
+.param-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #b8c6da;
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.param-reset:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.075);
+  color: #ffffff;
+}
+
+.param-reset:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.param-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.param__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.param__label {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: #e4ecf7;
+}
+
+.param__value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.param__number {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: color-mix(in srgb, var(--accent) 52%, #ffffff);
+}
+
+.param__unit {
+  font-size: 10px;
+  font-weight: 500;
+  color: #8497b1;
+}
+
+.param__range {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  color: #5f718b;
+}
+
+.param__desc {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #8c9cb4;
+}
+
+.param__reading {
+  display: flex;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #c6d3e3;
+}
+
+.param__reading::before {
+  content: '';
+  flex: 0 0 3px;
+  width: 3px;
+  margin: 4px 0 3px;
+  border-radius: 99px;
+  background: var(--accent);
+  opacity: 0.78;
+}
+
+/* Custom range slider */
+
+.atlas-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.atlas-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    color-mix(in srgb, var(--accent) 68%, #ffffff) var(--fill, 50%),
+    rgba(255, 255, 255, 0.11) var(--fill, 50%)
+  );
+}
+
+.atlas-range::-moz-range-track {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.atlas-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 68%, #ffffff));
+}
+
+.atlas-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #f7faff;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent),
+    0 3px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.atlas-range:hover::-webkit-slider-thumb,
+.atlas-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--accent) 19%, transparent),
+    0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.atlas-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #f7faff;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.atlas-range:focus-visible {
+  outline: none;
+}
+
+/* Derived metric cards */
+
+.derived-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.derived-card {
+  position: relative;
+  padding: 11px 13px 11px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, rgba(255, 255, 255, 0.06));
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 9%, rgba(255, 255, 255, 0.025)),
+    rgba(255, 255, 255, 0.018)
+  );
+}
+
+.derived-card--primary {
+  padding: 12px 14px 12px;
+}
+
+.derived-card--primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--accent);
+  opacity: 0.88;
+}
+
+.derived-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.derived-card__label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9fb0c9;
+}
+
+.derived-card__formula {
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  text-align: right;
+  color: #6b7d98;
+}
+
+.derived-card__value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.derived-card__value {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: #eef3fb;
+}
+
+.derived-card--primary .derived-card__value {
+  font-size: 28px;
+  color: color-mix(in srgb, var(--accent) 34%, #ffffff);
+}
+
+.derived-card__unit {
+  font-size: 11px;
+  font-weight: 500;
+  color: #97a8c1;
+}
+
+.derived-card__interpretation {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #c9d5e5;
+}
+
+.derived-card__desc {
+  margin-top: 4px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #788aa4;
+}
+
+.derived-card:not(.derived-card--primary) .derived-card__desc {
+  display: none;
+}
+
+.derived-card:not(.derived-card--primary) .derived-card__interpretation {
+  font-size: 11px;
+  color: #b7c5d8;
+}
+
+.sim-disclaimer {
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.028);
+  color: #8192ab;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.sim-disclaimer svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.sim-disclaimer p {
+  margin: 0;
+}

@@ -1,0 +1,482 @@
+/* ==========================================================================
+   ATLAS — responsive rules, height adaptations, reduced motion
+   ========================================================================== */
+
+@media (min-width: 1280px) {
+  .quality-select__label {
+    display: inline;
+  }
+
+  .atlas-nav__crumb {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1279px) {
+  .atlas-nav__tagline,
+  .atlas-nav__divider {
+    display: none;
+  }
+
+  .atlas-credit {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .atlas-nav {
+    height: calc(58px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 12px 0;
+    gap: 8px;
+  }
+
+  .atlas-nav__left {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .atlas-nav__brand {
+    gap: 7px;
+  }
+
+  .atlas-nav__brand svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .atlas-nav__wordmark {
+    font-size: 13px;
+    letter-spacing: 0.19em;
+  }
+
+  .atlas-nav__crumb {
+    display: none;
+  }
+
+  .atlas-nav__right {
+    gap: 3px;
+  }
+
+  .nav-back {
+    height: 34px;
+    gap: 6px;
+    padding: 0 11px;
+    font-size: 11.5px;
+  }
+
+  .nav-back__kbd {
+    display: none;
+  }
+
+  .quality-select {
+    height: 34px;
+    padding: 0 7px 0 9px;
+    gap: 4px;
+  }
+
+  .quality-select svg {
+    display: none;
+  }
+
+  .quality-select select {
+    font-size: 11px;
+  }
+
+  .nav-ghost {
+    width: 34px;
+    padding: 0;
+  }
+
+  .nav-ghost__label {
+    display: none;
+  }
+
+  .nav-ghost--credits {
+    display: none;
+  }
+
+  .camera-dock {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 104px);
+    gap: 0;
+  }
+
+  /* Overview on compact screens: a slim vertical pill at the right edge keeps
+     the controls off the body and feet. */
+  .mode-overview .camera-dock {
+    top: 50%;
+    right: 10px;
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%);
+  }
+
+  .mode-overview .camera-controls {
+    flex-direction: column;
+    padding: 4px;
+    border-radius: 22px;
+  }
+
+  .mode-overview .camera-btn {
+    min-width: 42px;
+    height: 40px;
+  }
+
+  .mode-overview .camera-btn--reset {
+    width: 42px;
+    padding: 0;
+  }
+
+  .mode-overview .camera-btn--reset span {
+    display: none;
+  }
+
+  .mode-overview .camera-btn--reset::before,
+  .mode-overview .camera-btn--reset::after {
+    top: auto;
+    right: 10px;
+    bottom: auto;
+    left: 10px;
+    width: auto;
+    height: 1px;
+  }
+
+  .mode-overview .camera-btn--reset::before {
+    top: -2px;
+  }
+
+  .mode-overview .camera-btn--reset::after {
+    bottom: -2px;
+  }
+
+  .camera-hint {
+    display: none;
+  }
+
+  .camera-controls {
+    padding: 4px;
+    gap: 1px;
+  }
+
+  .camera-btn {
+    min-width: 44px;
+    height: 42px;
+  }
+
+  .camera-btn--reset {
+    padding: 0 15px;
+  }
+
+  .camera-btn--reset::before,
+  .camera-btn--reset::after {
+    top: 10px;
+    bottom: 10px;
+  }
+
+  .organ-marker__button {
+    padding: 4px 8px 4px 7px;
+  }
+
+  .organ-marker__system {
+    display: none;
+  }
+
+  .organ-marker--subregion .organ-marker__button {
+    padding: 3px 8px 3px 6px;
+  }
+
+  /* Overview section card becomes a bottom card above the organ bar. */
+  .section-card {
+    top: auto;
+    right: 10px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 100px);
+    left: 10px;
+    width: auto;
+    max-height: min(42dvh, 340px);
+    padding: 13px 14px 12px;
+    gap: 7px;
+    border-radius: 16px;
+    transform: none;
+    animation: reveal-up 0.3s var(--ease-out) both;
+  }
+
+  .section-card__title {
+    font-size: 17px;
+  }
+
+  .section-card__desc {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .section-card__actions {
+    padding-top: 9px;
+  }
+
+  /* Hide the vertical camera pill while the bottom card is open so nothing overlaps. */
+  .atlas-app.mode-overview:has(.section-card) .camera-dock {
+    display: none;
+  }
+
+  .organ-tooltip {
+    display: none;
+  }
+
+  .debug-panel {
+    bottom: auto;
+    top: calc(env(safe-area-inset-top, 0px) + 108px);
+    left: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-back__label {
+    display: none;
+  }
+
+  .nav-back__label-short {
+    display: inline;
+  }
+
+  .atlas-nav__focus {
+    gap: 6px;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .modal-card {
+    max-height: calc(100dvh - 20px);
+    border-radius: 20px;
+  }
+
+  .onboarding-hero {
+    padding: 22px 18px 13px;
+  }
+
+  .onboarding-brand {
+    margin-bottom: 16px;
+  }
+
+  .onboarding-title {
+    font-size: 26px;
+  }
+
+  .onboarding-lead {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .onboarding-steps {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 2px 18px 0;
+  }
+
+  .onboarding-step {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 11px;
+    padding: 11px 12px;
+    border-radius: 14px;
+  }
+
+  .onboarding-step__top {
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-bottom: 0;
+  }
+
+  .onboarding-step__num {
+    display: none;
+  }
+
+  .onboarding-step h3 {
+    margin-bottom: 2px;
+    font-size: 12.5px;
+  }
+
+  .onboarding-step p {
+    font-size: 10.8px;
+    line-height: 1.5;
+  }
+
+  .onboarding-legend {
+    gap: 6px 11px;
+    padding: 13px 18px 0;
+    font-size: 10px;
+  }
+
+  .onboarding-actions {
+    gap: 8px;
+    padding: 16px 18px 0;
+  }
+
+  .onboarding-actions .btn-primary,
+  .onboarding-actions .btn-secondary {
+    flex: 1 1 auto;
+    height: 42px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  .onboarding-footnote {
+    padding: 12px 18px 18px;
+    font-size: 10px;
+  }
+
+  .credits-card {
+    padding: 18px 16px 16px;
+    border-radius: 20px;
+  }
+
+  .credits-title {
+    font-size: 19px;
+  }
+
+  .credits-head {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .credits-section p {
+    font-size: 11.5px;
+  }
+
+  .loading-brand {
+    margin-bottom: 32px;
+  }
+
+  .loading-title {
+    margin-bottom: 28px;
+    font-size: 29px;
+  }
+
+  .loading-meta {
+    margin-top: 22px;
+    font-size: 9.5px;
+  }
+
+  .loading-screen__footer {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+    justify-content: center;
+    padding: 0 16px;
+    font-size: 9px;
+    text-align: center;
+  }
+
+  .loading-screen__footer .mono {
+    display: none;
+  }
+
+  .loading-screen__inner {
+    width: calc(100vw - 36px);
+  }
+
+  .loading-error {
+    padding: 18px;
+  }
+
+  .crash-card {
+    padding: 22px 18px;
+  }
+
+  .crash-card h1 {
+    font-size: 21px;
+  }
+
+  .mobile-organ-bar {
+    padding: 9px 10px;
+  }
+
+  .mobile-sheet {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .mobile-sheet.is-open {
+    height: min(58dvh, 600px);
+  }
+
+  .fact-item__text {
+    font-size: 12.5px;
+  }
+
+  .focus-layout {
+    display: none;
+  }
+}
+
+/* Short laptop screens: compact the overview so it fits without scrolling. */
+@media (min-width: 1024px) and (max-height: 840px) {
+  .overview-panel {
+    padding: 17px 18px 15px;
+  }
+
+  .overview-title {
+    margin: 9px 0 7px;
+    font-size: 26px;
+  }
+
+  .overview-copy {
+    font-size: 11.5px;
+    line-height: 1.52;
+  }
+
+  .overview-panel .panel-divider {
+    margin: 11px 0;
+  }
+
+  .organ-index__item {
+    min-height: 37px;
+    padding: 4px 8px;
+  }
+
+  .overview-stats {
+    margin-top: 10px;
+  }
+
+  .layer-rail__stage {
+    height: 226px;
+  }
+
+  .focus-layout {
+    padding-top: 80px;
+    padding-bottom: 86px;
+  }
+
+  .mobile-sheet.is-open {
+    height: min(62dvh, 580px);
+  }
+}
+
+/* Very short heights on mobile: trim onboarding chrome. */
+@media (max-width: 640px) and (max-height: 680px) {
+  .onboarding-legend {
+    display: none;
+  }
+
+  .onboarding-title {
+    margin-bottom: 6px;
+    font-size: 23px;
+  }
+
+  .onboarding-lead {
+    display: none;
+  }
+
+  .onboarding-hero {
+    padding-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
